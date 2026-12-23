@@ -1,19 +1,17 @@
-## Codemagic release build setup
+# MKT WAPI
 
-This repository includes `codemagic.yaml` with workflow `android-release` that:
+WhatsApp marketing and messaging companion application built with **TypeScript**.
 
-- validates required secure environment variables
-- restores the Android signing keystore from base64
-- restores `google-services.json` from base64
-- installs dependencies using `npm ci` (or `npm install` if lockfile is absent), then runs `lint` and `typecheck`
-- builds release AAB using `./gradlew bundleRelease`
+## Overview
+Provides a mobile-ready messaging workflow with automated release builds configured via Codemagic.
 
-Required Codemagic environment variables:
+## Setup
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Configure your environment variables and run the development build.
+3. For release builds, configure your signing keystore and environment variables in Codemagic (`codemagic.yaml`).
 
-- `CM_KEYSTORE_B64` (base64 of your release keystore file)
-- `CM_KEYSTORE_PASSWORD`
-- `CM_KEY_ALIAS`
-- `CM_KEY_PASSWORD`
-- `CM_GOOGLE_SERVICES_JSON_B64` (base64 of `google-services.json`)
-
-The Android release signing config is read from these environment variables in `android/app/build.gradle`.
+## License
+Licensed under the [MIT License](LICENSE).
