@@ -1,0 +1,28 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Verify project structure and JSON configs
+        run: |
+          python3 - <<'PY'
+          import json
+          for path in ["app.json", "tsconfig.json"]:
+              with open(path) as f:
+                  json.load(f)
+          print("Config files valid.")
+          PY
+          for f in README.md LICENSE CONTRIBUTING.md SECURITY.md; do
+            test -s "$f"
+          done
