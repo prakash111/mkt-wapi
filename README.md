@@ -1,3 +1,5 @@
+[![CI](https://github.com/prakash111/mkt-wapi/actions/workflows/ci.yml/badge.svg)](https://github.com/prakash111/mkt-wapi/actions/workflows/ci.yml)
+
 # MKT WAPI
 
 WhatsApp marketing and messaging companion application built with **TypeScript**.
